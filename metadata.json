@@ -1,0 +1,8 @@
+{
+  "name": "LUBB Integrated",
+  "description": "Full-service digital innovation, design, engineering, and AI automation agency helping businesses build, grow, and automate their digital presence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
