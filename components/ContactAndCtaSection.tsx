@@ -91,16 +91,16 @@ export function ContactAndCtaSection({
               <span>The Next Chapter Starts Here</span>
             </div>
 
-            <h2 className="font-display text-4xl sm:text-6xl lg:text-[5rem] font-normal tracking-[-0.035em] leading-[0.98] text-[#E6E2DA]">
+            <h2 className="font-display text-4xl sm:text-6xl lg:text-[5.25rem] font-normal tracking-[-0.025em] leading-[0.98] text-[#E6E2DA]">
               Have Something Great{' '}
-              <span className="italic gradient-text-lubb">in Mind?</span>
+              <span className="italic gradient-text-signature">in Mind?</span>
             </h2>
 
             <p className="text-lg sm:text-2xl font-light text-[#DDD8CE] leading-[1.55] max-w-2xl">
               Let’s turn your next big idea into something real.
             </p>
 
-            <div className="flex flex-wrap items-center gap-5 pt-4">
+            <div className="flex flex-wrap items-center gap-4 pt-4">
               <MagneticButton
                 type="button"
                 size="lg"
@@ -113,7 +113,7 @@ export function ContactAndCtaSection({
 
               <a
                 href="#services"
-                className="inline-flex items-center py-3 px-1 text-sm font-medium text-[#E6E2DA] border-b border-[#A6824A]/60 hover:border-[#E6E2DA] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg bg-transparent hover:bg-[#A6824A]/10 text-sm sm:text-[15px] font-medium text-[#E6E2DA] border border-[#A6824A]/55 hover:border-[#A6824A] transition-all duration-300 whitespace-nowrap shrink-0"
               >
                 Explore Our Services
               </a>

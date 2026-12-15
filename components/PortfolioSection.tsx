@@ -67,34 +67,40 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
     <section
       id="work"
       ref={sectionRef}
-      className="relative py-28 sm:py-36 lg:py-44 bg-[#E6E2DA] text-[#101111]"
+      className="relative py-28 sm:py-36 lg:py-44 bg-[#101111] text-[#E6E2DA] border-t border-[#E6E2DA]/[0.08] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
-        {/* Editorial Light-Chapter Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 lg:pb-16 border-b border-[#101111]/15">
+      {/* Subtle architectural burgundy and gold ambient depth */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute top-[18%] right-[-10%] h-[500px] w-[500px] rounded-full bg-[#5D1E21]/22 blur-[160px]" />
+        <div className="absolute bottom-[12%] left-[-8%] h-[460px] w-[460px] rounded-full bg-[#154230]/24 blur-[160px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1380px] px-6 lg:px-10">
+        {/* Minimal Editorial Chapter Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 lg:pb-16 border-b border-[#E6E2DA]/[0.1]">
           <div className="space-y-4 max-w-2xl">
-            <div className="flex items-center gap-3 text-xs tracking-wide text-[#5D1E21]">
+            <div className="flex items-center gap-3 text-xs tracking-wide text-[#A6824A]">
               <span className="font-mono">04</span>
-              <span aria-hidden="true" className="h-px w-8 bg-[#5D1E21]/60" />
+              <span aria-hidden="true" className="h-px w-8 bg-[#A6824A]/70" />
               <span>Selected Execution · Demonstration Concepts</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-normal tracking-[-0.03em] leading-[1.03] text-[#101111]">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-normal tracking-[-0.02em] leading-[1.02] text-[#E6E2DA]">
               Good Ideas Deserve{' '}
-              <span className="italic gradient-text-light-surface">
+              <span className="italic gradient-text-signature">
                 Great Execution.
               </span>
             </h2>
-            <p className="text-sm text-[#4A4945] max-w-xl">
+            <p className="text-sm text-[#A6A196] max-w-xl">
               Editorial demonstration blueprints illustrating LUBB Integrated’s design and
-              engineering craft prior to formal client case study publication.
+              engineering standards prior to client case study publication.
             </p>
           </div>
 
-          {/* Crisp Segmented Filter Tabs */}
+          {/* Minimal Segmented Filter Tabs */}
           <div
             role="tablist"
             aria-label="Filter demonstration projects"
-            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#101111]/15 bg-[#DDD8CE] p-1 self-start lg:self-end"
+            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#A6824A]/25 bg-[#151716] p-1 self-start lg:self-end"
           >
             {FILTERS.map((filter) => {
               const active = activeFilter === filter;
@@ -107,8 +113,8 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                   onClick={() => setActiveFilter(filter)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer min-h-[38px] ${
                     active
-                      ? 'bg-[#101111] text-[#E6E2DA]'
-                      : 'text-[#3D3C38] hover:text-[#101111]'
+                      ? 'bg-[#154230] text-[#E6E2DA] border border-[#A6824A]/40'
+                      : 'text-[#A6A196] hover:text-[#E6E2DA]'
                   }`}
                 >
                   {filter}
@@ -118,10 +124,15 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
           </div>
         </div>
 
-        {/* Alternating Unboxed Editorial Monograph Spreads */}
-        <div className="divide-y divide-[#101111]/14">
+        {/* Alternating Minimal Editorial Project Spreads */}
+        <div className="divide-y divide-[#E6E2DA]/[0.09]">
           {visibleProjects.map((project, idx) => {
             const reverse = idx % 2 === 1;
+            const accentTone =
+              idx % 2 === 0
+                ? 'border-[#154230]/55 hover:border-[#A6824A]/55'
+                : 'border-[#5D1E21]/55 hover:border-[#A6824A]/55';
+
             return (
               <motion.article
                 key={project.id}
@@ -129,14 +140,14 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="group py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
+                className="group py-16 sm:py-22 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
               >
-                {/* Visual Monograph Frame with Parallax */}
+                {/* Large Controlled-Color Project Frame */}
                 <div
                   onClick={() => setSelectedProject(project)}
                   data-cursor="interactive"
                   data-cursor-label="Inspect"
-                  className={`lg:col-span-7 relative overflow-hidden rounded-2xl bg-[#101111] aspect-[16/10] cursor-pointer ${
+                  className={`lg:col-span-7 relative overflow-hidden rounded-2xl border bg-[#0C0D0D] aspect-[16/10] cursor-pointer transition-colors duration-300 ${accentTone} ${
                     reverse ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
@@ -148,18 +159,22 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                         fill
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         referrerPolicy="no-referrer"
-                        className="object-cover object-center sepia-[0.22] saturate-[0.9] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        className="object-cover object-center sepia-[0.3] saturate-[0.86] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#101111]/55 via-[#154230]/14 to-[#A6824A]/18 mix-blend-color"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#101111]/65 via-[#154230]/18 to-[#A6824A]/20 mix-blend-color"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101111]/82 via-transparent to-transparent"
                       />
                     </div>
                   ) : (
-                    <div className="relative h-full w-full flex flex-col justify-between p-8 sm:p-10 bg-gradient-to-br from-[#154230] via-[#101111] to-[#5D1E21]">
-                      <div className="flex items-center justify-between font-mono text-xs text-[#E4CFA8]">
+                    <div className="relative h-full w-full flex flex-col justify-between p-8 sm:p-10 lubb-grad-dark-emerald">
+                      <div className="flex items-center justify-between font-mono text-xs text-[#E6E2DA]/80">
                         <span>GLOBAL EDGE ARCHITECTURE</span>
-                        <span>KSA · NL · EU</span>
+                        <span className="text-[#A6824A]">KSA · NL · EU</span>
                       </div>
                       <div className="my-auto grid grid-cols-3 gap-4 py-6">
                         {[
@@ -169,61 +184,62 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                         ].map((layer) => (
                           <div
                             key={layer.title}
-                            className="rounded-xl border border-[#E6E2DA]/18 bg-[#101111]/70 p-4 backdrop-blur-sm"
+                            className="rounded-xl border border-[#A6824A]/28 bg-[#101111]/75 p-4 backdrop-blur-sm"
                           >
-                            <p className="font-display text-sm font-medium text-[#E6E2DA]">
+                            <p className="font-display text-base font-medium text-[#E6E2DA]">
                               {layer.title}
                             </p>
-                            <p className="mt-1 text-xs text-[#C8C3B8]">{layer.sub}</p>
+                            <p className="mt-1 text-xs text-[#B3AEA2]">{layer.sub}</p>
                           </div>
                         ))}
                       </div>
-                      <div className="h-px w-full bg-gradient-to-r from-[#A6824A] via-[#E6E2DA]/40 to-transparent" />
+                      <div className="h-px w-full bg-gradient-to-r from-[#A6824A]/70 via-[#E6E2DA]/25 to-transparent" />
                     </div>
                   )}
 
                   <div className="absolute bottom-5 left-6 right-6 z-10 flex items-center justify-between text-xs text-[#E6E2DA]">
-                    <span className="font-mono tabular-nums bg-[#101111]/70 backdrop-blur-sm px-2.5 py-1 rounded">
+                    <span className="font-mono tabular-nums">
                       {project.number} · {project.statusLabel}
                     </span>
+                    <span className="text-[#A6824A]">{project.discipline}</span>
                   </div>
                 </div>
 
-                {/* Editorial Monograph Story Column */}
+                {/* Minimal Editorial Story Column */}
                 <div
                   className={`lg:col-span-5 space-y-6 ${
                     reverse ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A5750]">
-                    <span className="font-mono text-[#5D1E21]">{project.number}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#9E998E]">
+                    <span className="font-mono text-[#A6824A]">{project.number}</span>
                     <span aria-hidden="true">·</span>
                     <span>{project.industry}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{project.discipline}</span>
+                    <span className="text-[#E6E2DA]/80">{project.statusLabel}</span>
                   </div>
 
-                  <h3 className="font-display text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.1] text-[#101111]">
+                  <h3 className="font-display text-3xl sm:text-[2.5rem] font-normal tracking-[-0.02em] leading-[1.08] text-[#E6E2DA]">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="text-left hover:text-[#154230] transition-colors cursor-pointer"
+                      className="text-left hover:italic hover:text-[#E6E2DA] transition-all cursor-pointer"
                     >
                       {project.title}
                     </button>
                   </h3>
 
-                  <p className="text-[15px] sm:text-base leading-[1.75] text-[#3B3A36]">
+                  <p className="text-sm sm:text-[15px] leading-[1.78] text-[#B3AEA2]">
                     {project.summary}
                   </p>
 
-                  <div className="pt-5 border-t border-[#101111]/12 space-y-2.5 text-xs">
-                    <p className="text-[#4E4C46]">
-                      <span className="font-semibold text-[#101111]">Capabilities: </span>
+                  <div className="pt-5 border-t border-[#E6E2DA]/[0.1] space-y-2.5 text-xs">
+                    <p className="text-[#CFCAC0]">
+                      <span className="text-[#8C877C]">Capabilities: </span>
                       {project.services.join(' · ')}
                     </p>
-                    <p className="font-mono text-[#5A5750]">
-                      <span className="font-sans font-semibold text-[#101111]">Stack: </span>
+                    <p className="font-mono text-[#A6A196]">
+                      <span className="font-sans text-[#8C877C]">Stack: </span>
                       {project.technologies.join(' / ')}
                     </p>
                   </div>
@@ -232,10 +248,10 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="group/btn inline-flex items-center gap-2.5 text-sm font-semibold text-[#101111] border-b border-[#101111]/40 pb-1 hover:border-[#5D1E21] hover:text-[#5D1E21] transition-colors cursor-pointer min-h-[40px]"
+                      className="group/btn inline-flex items-center gap-2.5 text-sm font-medium text-[#E6E2DA] border-b border-[#A6824A]/55 pb-1 hover:border-[#E6E2DA] hover:text-[#E6E2DA] transition-colors cursor-pointer min-h-[40px]"
                     >
                       <span>View Project Blueprint</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                      <ArrowUpRight className="h-4 w-4 text-[#A6824A] transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     </button>
                   </div>
                 </div>
@@ -253,7 +269,7 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
               role="dialog"
@@ -268,13 +284,13 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
             >
               <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#E6E2DA]/[0.12]">
                 <div className="space-y-2">
-                  <p className="text-xs text-[#C9A76E]">
+                  <p className="text-xs text-[#A6824A]">
                     {selectedProject.number} · {selectedProject.industry} ·{' '}
                     {selectedProject.statusLabel}
                   </p>
                   <h3
                     id="project-modal-title"
-                    className="font-display text-2xl sm:text-3xl font-normal italic text-[#E6E2DA] tracking-tight"
+                    className="font-display text-3xl sm:text-4xl font-normal italic text-[#E6E2DA] tracking-tight"
                   >
                     {selectedProject.title}
                   </h3>
@@ -283,7 +299,7 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project blueprint"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6E2DA]/[0.16] bg-[#E6E2DA]/[0.05] text-[#E6E2DA] hover:bg-[#E6E2DA]/[0.1] transition-colors cursor-pointer shrink-0"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#A6824A]/40 bg-transparent text-[#E6E2DA] hover:bg-[#A6824A]/10 transition-colors cursor-pointer shrink-0"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -297,14 +313,14 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                     fill
                     sizes="(max-width: 768px) 100vw, 720px"
                     referrerPolicy="no-referrer"
-                    className="object-cover sepia-[0.22] saturate-[0.9]"
+                    className="object-cover sepia-[0.28] saturate-[0.86]"
                   />
                 </div>
               )}
 
               <div className="mt-8 space-y-6">
                 <div>
-                  <h4 className="font-display text-base font-medium text-[#E6E2DA] mb-2">
+                  <h4 className="font-display text-lg font-medium text-[#E6E2DA] mb-2">
                     Business Context
                   </h4>
                   <p className="text-sm leading-[1.75] text-[#B3AEA2]">
@@ -313,7 +329,7 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                 </div>
 
                 <div>
-                  <h4 className="font-display text-base font-medium text-[#E6E2DA] mb-2">
+                  <h4 className="font-display text-lg font-medium text-[#E6E2DA] mb-2">
                     Integrated Ecosystem Approach
                   </h4>
                   <p className="text-sm leading-[1.75] text-[#B3AEA2]">
@@ -323,7 +339,7 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#E6E2DA]/[0.1]">
                   <div>
-                    <h4 className="font-display text-base font-medium text-[#E6E2DA] mb-3">
+                    <h4 className="font-display text-lg font-medium text-[#E6E2DA] mb-3">
                       Capabilities Demonstrated
                     </h4>
                     <ul className="space-y-2">
@@ -332,7 +348,7 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                           key={svc}
                           className="flex items-center gap-2.5 text-sm text-[#DDD8CE]"
                         >
-                          <Check className="h-4 w-4 text-[#C9A76E] shrink-0" />
+                          <Check className="h-4 w-4 text-[#A6824A] shrink-0" />
                           <span>{svc}</span>
                         </li>
                       ))}
@@ -340,7 +356,7 @@ export function PortfolioSection({ onDiscussProject }: PortfolioSectionProps) {
                   </div>
 
                   <div>
-                    <h4 className="font-display text-base font-medium text-[#E6E2DA] mb-3">
+                    <h4 className="font-display text-lg font-medium text-[#E6E2DA] mb-3">
                       Technology Stack
                     </h4>
                     <p className="font-mono text-sm leading-[1.9] text-[#C8C3B8]">

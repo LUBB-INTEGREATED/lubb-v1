@@ -13,7 +13,7 @@ interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
 export function MagneticButton({
   children,
   className,
-  strength = 0.22,
+  strength = 0.2,
   variant = 'primary',
   size = 'md',
   onMouseMove,
@@ -44,19 +44,23 @@ export function MagneticButton({
     setOffset({ x: 0, y: 0 });
   };
 
+  /* Official LUBB Button Spec:
+   * Primary: Solid Emerald (#154230) with Soft Cream (#E6E2DA) text; hover transitions smoothly to Emerald-to-Gold gradient.
+   * Secondary: Transparent with Soft Cream text and subtle Antique Gold (#A6824A) border.
+   */
   const variantClasses = {
     primary:
-      'relative overflow-hidden bg-gradient-to-r from-[#154230] via-[#1C4D39] to-[#8C6A38] text-[#E6E2DA] shadow-[0_0_28px_rgba(166,130,74,0.22)] hover:shadow-[0_0_38px_rgba(166,130,74,0.38)] border border-[#A6824A]/45',
+      'relative overflow-hidden bg-[#154230] text-[#E6E2DA] border border-[#A6824A]/35 hover:border-[#A6824A]/75 shadow-[0_6px_26px_rgba(21,66,48,0.35)]',
     secondary:
-      'bg-[#E6E2DA]/[0.04] hover:bg-[#E6E2DA]/[0.09] text-[#E6E2DA] border border-[#E6E2DA]/[0.16] hover:border-[#A6824A]/50',
+      'bg-transparent hover:bg-[#A6824A]/10 text-[#E6E2DA] border border-[#A6824A]/55 hover:border-[#A6824A]',
     ghost:
       'bg-transparent hover:bg-[#E6E2DA]/[0.05] text-[#C8C3B8] hover:text-[#E6E2DA] border border-transparent',
   };
 
   const sizeClasses = {
-    sm: 'px-4 py-2 text-sm min-h-[40px]',
+    sm: 'px-4 py-2 text-xs sm:text-sm min-h-[40px]',
     md: 'px-6 py-3 text-sm min-h-[44px]',
-    lg: 'px-7 py-3.5 text-base min-h-[48px]',
+    lg: 'px-7 py-3.5 text-sm sm:text-[15px] min-h-[48px]',
   };
 
   return (
@@ -68,7 +72,7 @@ export function MagneticButton({
         transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
       }}
       className={cn(
-        'group inline-flex items-center justify-center gap-2.5 rounded-lg font-medium whitespace-nowrap shrink-0 cursor-pointer transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out active:scale-[0.98]',
+        'group inline-flex items-center justify-center gap-2.5 rounded-lg font-medium tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out active:scale-[0.985]',
         variantClasses[variant],
         sizeClasses[size],
         className
@@ -78,7 +82,11 @@ export function MagneticButton({
       {variant === 'primary' && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
+          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+          style={{
+            backgroundImage:
+              'linear-gradient(120deg, #154230 0%, #326044 45%, #A6824A 100%)',
+          }}
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>

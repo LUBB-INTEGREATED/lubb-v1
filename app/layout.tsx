@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from 'next';
 import {
-  Fraunces,
-  Plus_Jakarta_Sans,
+  Syne,
+  Cormorant_Garamond,
+  Manrope,
   IBM_Plex_Mono,
 } from 'next/font/google';
 import './globals.css';
 
-const fraunces = Fraunces({
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-syne',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
@@ -14,7 +22,7 @@ const fraunces = Fraunces({
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
@@ -99,11 +107,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} ${ibmMono.variable} dark scroll-smooth`}
+      className={`${syne.variable} ${cormorant.variable} ${manrope.variable} ${ibmMono.variable} dark scroll-smooth`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#101111] text-[#E6E2DA] font-sans antialiased selection:bg-[#A6824A]/35 selection:text-[#E6E2DA] overflow-x-hidden"
+        className="bg-[#101111] text-[#E6E2DA] font-sans antialiased selection:bg-[#154230] selection:text-[#E6E2DA] overflow-x-hidden"
       >
         <script
           type="application/ld+json"

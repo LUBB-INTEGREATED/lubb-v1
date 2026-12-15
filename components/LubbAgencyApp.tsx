@@ -39,6 +39,10 @@ export function LubbAgencyApp() {
 
   return (
     <div className="relative min-h-screen bg-[#101111] text-[#E6E2DA]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[55] lubb-noise-overlay opacity-70"
+      />
       <CustomCursor />
       <JourneyProgressRail />
       <Navbar onStartProject={() => navigateToProjectInquiry('Full Digital Ecosystem')} />

@@ -81,30 +81,35 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
   return (
     <section
       id="ai-automation"
-      className="relative overflow-hidden py-28 sm:py-36 lg:py-44 bg-[#101111] text-[#E6E2DA]"
+      className="relative overflow-hidden py-28 sm:py-36 lg:py-44 bg-[#101111] text-[#E6E2DA] border-t border-[#E6E2DA]/[0.08]"
     >
+      {/* Official Dark Emerald Atmospheric Gradient on Charcoal */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 lubb-grad-dark-emerald opacity-65"
+      />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute top-[15%] left-[-10%] h-[500px] w-[500px] rounded-full bg-[#154230]/32 blur-[150px]" />
-        <div className="absolute bottom-[-10%] right-[-5%] h-[500px] w-[500px] rounded-full bg-[#5D1E21]/30 blur-[150px]" />
+        <div className="absolute top-[15%] left-[-10%] h-[520px] w-[520px] rounded-full bg-[#154230]/45 blur-[160px]" />
+        <div className="absolute bottom-[-12%] right-[-4%] h-[420px] w-[420px] rounded-full bg-[#A6824A]/14 blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-6 lg:px-10">
         {/* Chapter Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 lg:pb-16 border-b border-[#E6E2DA]/[0.1]">
           <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center gap-3 text-xs tracking-wide text-[#C9A76E]">
+            <div className="flex items-center gap-3 text-xs tracking-wide text-[#A6824A]">
               <span className="font-mono">05</span>
-              <span aria-hidden="true" className="h-px w-8 bg-[#A6824A]" />
+              <span aria-hidden="true" className="h-px w-8 bg-[#A6824A]/70" />
               <span>AI &amp; Business Process Automation</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-normal tracking-[-0.03em] leading-[1.03] text-[#E6E2DA]">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-normal tracking-[-0.02em] leading-[1.02] text-[#E6E2DA]">
               The Future of Business Is{' '}
-              <span className="italic gradient-text-lubb">Intelligent.</span>
+              <span className="italic gradient-text-signature">Intelligent.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-base leading-[1.75] text-[#B3AEA2]">
+            <p className="text-base leading-[1.75] text-[#C8C3B8]">
               Go beyond traditional digital solutions. We build intelligent systems that
               automate repetitive work, connect your tools, and help your business operate
               more efficiently.
@@ -130,8 +135,8 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
                   onClick={() => handleSelectScenario(item.id)}
                   className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer min-h-[40px] ${
                     selected
-                      ? 'bg-[#154230] text-[#E6E2DA] border border-[#A6824A]/60'
-                      : 'text-[#A6A196] border border-[#E6E2DA]/[0.1] hover:text-[#E6E2DA] hover:border-[#A6824A]/40'
+                      ? 'bg-[#154230] text-[#E6E2DA] border border-[#A6824A]/65'
+                      : 'text-[#B3AEA2] border border-[#E6E2DA]/[0.12] hover:text-[#E6E2DA] hover:border-[#A6824A]/45'
                   }`}
                 >
                   {item.label}
@@ -143,16 +148,16 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
           <button
             type="button"
             onClick={handleRunSimulation}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#A6824A]/55 bg-[#A6824A]/12 hover:bg-[#A6824A]/22 text-xs font-medium text-[#E4CFA8] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start lg:self-auto min-h-[40px]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-transparent hover:bg-[#A6824A]/10 border border-[#A6824A]/55 hover:border-[#A6824A] text-xs font-medium text-[#E6E2DA] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start lg:self-auto min-h-[40px]"
           >
             {isSimulating ? (
               <>
-                <RotateCcw className="h-3.5 w-3.5 animate-spin" />
+                <RotateCcw className="h-3.5 w-3.5 text-[#A6824A] animate-spin" />
                 <span>Simulating Flow...</span>
               </>
             ) : (
               <>
-                <Play className="h-3.5 w-3.5" />
+                <Play className="h-3.5 w-3.5 text-[#A6824A]" />
                 <span>Run Workflow Simulation</span>
               </>
             )}
@@ -161,9 +166,8 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
 
         {/* Live Architectural Canvas & Step Narration */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-12 items-center">
-          {/* Left Interactive SVG Architecture */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="rounded-2xl border border-[#E6E2DA]/[0.1] bg-[#0B0C0C] p-5 sm:p-8 overflow-x-auto">
+            <div className="rounded-2xl border border-[#A6824A]/28 bg-[#101111]/90 p-5 sm:p-8 overflow-x-auto backdrop-blur-sm">
               <svg
                 viewBox="0 0 700 220"
                 role="img"
@@ -171,13 +175,14 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
                 className="w-full min-w-[540px] h-auto"
               >
                 <defs>
-                  <linearGradient id="lubbEdgeGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#1E6045" stopOpacity="0.9" />
-                    <stop offset="50%" stopColor="#C9A76E" stopOpacity="1" />
-                    <stop offset="100%" stopColor="#8F3338" stopOpacity="0.9" />
+                  <linearGradient id="lubbEdgeOfficial" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#154230" stopOpacity="0.95" />
+                    <stop offset="38%" stopColor="#326044" stopOpacity="0.95" />
+                    <stop offset="78%" stopColor="#A6824A" stopOpacity="1" />
+                    <stop offset="100%" stopColor="#E6E2DA" stopOpacity="0.95" />
                   </linearGradient>
-                  <filter id="lubbGoldGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="7" result="blur" />
+                  <filter id="lubbGoldHalo" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -186,14 +191,14 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
                 </defs>
 
                 <pattern
-                  id="lubbDots"
+                  id="lubbDotMatrix"
                   width="24"
                   height="24"
                   patternUnits="userSpaceOnUse"
                 >
                   <circle cx="1" cy="1" r="0.75" fill="rgba(230,226,218,0.1)" />
                 </pattern>
-                <rect width="700" height="220" fill="url(#lubbDots)" rx="12" />
+                <rect width="700" height="220" fill="url(#lubbDotMatrix)" rx="12" />
 
                 {scenario.edges.map((edge, idx) => {
                   const fromNode = getNodeById(edge.from);
@@ -215,8 +220,8 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
                       <path
                         d={d}
                         fill="none"
-                        stroke="url(#lubbEdgeGold)"
-                        strokeWidth={isEdgeActive ? '2.5' : '1.4'}
+                        stroke="url(#lubbEdgeOfficial)"
+                        strokeWidth={isEdgeActive ? '2.4' : '1.4'}
                         opacity={isEdgeActive ? 1 : 0.4}
                         className="animate-data-flow"
                       />
@@ -252,19 +257,19 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
                         }
                         stroke={
                           isCurrent
-                            ? '#D5B886'
+                            ? '#A6824A'
                             : isReached
-                              ? 'rgba(166, 130, 74, 0.55)'
+                              ? 'rgba(166, 130, 74, 0.5)'
                               : 'rgba(230, 226, 218, 0.16)'
                         }
-                        strokeWidth={isCurrent ? '1.8' : '1'}
-                        filter={isCurrent ? 'url(#lubbGoldGlow)' : undefined}
+                        strokeWidth={isCurrent ? '1.75' : '1'}
+                        filter={isCurrent ? 'url(#lubbGoldHalo)' : undefined}
                       />
                       <text
                         x="0"
                         y="-7"
                         textAnchor="middle"
-                        fill={isCurrent ? '#E4CFA8' : '#9B968B'}
+                        fill={isCurrent ? '#E6E2DA' : '#A6824A'}
                         fontSize="10"
                         fontFamily="var(--font-mono), monospace"
                       >
@@ -287,14 +292,13 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
               </svg>
             </div>
 
-            {/* Synchronized Active Step Narration */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E6E2DA]/[0.09] pt-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E6E2DA]/[0.1] pt-5">
               <div className="space-y-1">
-                <p className="font-mono text-xs text-[#C9A76E] tabular-nums">
+                <p className="font-mono text-xs text-[#A6824A] tabular-nums">
                   Active Stage 0{activeStepIdx + 1} / 0{scenario.nodes.length} ·{' '}
                   {activeNode.label}
                 </p>
-                <p className="text-sm text-[#DDD8CE] leading-[1.65]">
+                <p className="text-sm text-[#E6E2DA]/90 leading-[1.65]">
                   {descriptions[activeStepIdx] ?? scenario.summary}
                 </p>
               </div>
@@ -319,7 +323,6 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
             </div>
           </div>
 
-          {/* Right Narrative & Direct Action */}
           <motion.div
             key={scenario.id}
             initial={{ opacity: 0, y: 8 }}
@@ -327,13 +330,13 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
             transition={{ duration: 0.25 }}
             className="lg:col-span-5 space-y-6"
           >
-            <h3 className="font-display text-3xl sm:text-4xl font-normal italic text-[#E6E2DA] tracking-tight leading-[1.12]">
+            <h3 className="font-display text-3xl sm:text-4xl font-normal italic text-[#E6E2DA] tracking-tight leading-[1.1]">
               {scenario.title}
             </h3>
-            <p className="text-[15px] leading-[1.75] text-[#B3AEA2]">
+            <p className="text-[15px] leading-[1.78] text-[#C8C3B8]">
               {scenario.summary}
             </p>
-            <div className="pt-5 border-t border-[#E6E2DA]/[0.1] space-y-2">
+            <div className="pt-5 border-t border-[#E6E2DA]/[0.12] space-y-2">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#A6824A]">
                 Business Value
               </p>
@@ -365,7 +368,7 @@ export function AIAutomationSection({ onExploreAI }: AIAutomationSectionProps) {
               <span className="font-mono text-xs text-[#A6824A] tabular-nums">
                 0{idx + 1}
               </span>
-              <span className="font-display text-lg text-[#E6E2DA]">
+              <span className="font-display text-xl text-[#E6E2DA]">
                 {capability}
               </span>
             </div>

@@ -2,8 +2,9 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-display: var(--font-display), "Fraunces", Georgia, serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-syne: var(--font-syne), "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -17,7 +18,7 @@
   body {
     background-color: #101111;
     color: #E6E2DA;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.01em;
   }
 
   h1, h2, h3, h4 {
@@ -28,6 +29,89 @@
     outline: 2px solid #A6824A;
     outline-offset: 2px;
   }
+}
+
+/* Official LUBB Integrated Gradient System */
+.lubb-grad-signature {
+  background-image: linear-gradient(
+    120deg,
+    #154230 0%,
+    #326044 35%,
+    #A6824A 75%,
+    #E6E2DA 100%
+  );
+}
+
+.lubb-grad-dark-emerald {
+  background-image: linear-gradient(
+    135deg,
+    #101111 0%,
+    #154230 55%,
+    #101111 100%
+  );
+}
+
+.lubb-grad-burgundy {
+  background-image: linear-gradient(
+    135deg,
+    #101111 0%,
+    #5D1E21 60%,
+    #101111 100%
+  );
+}
+
+.lubb-grad-gold {
+  background-image: linear-gradient(
+    120deg,
+    #A6824A 0%,
+    #E6E2DA 45%,
+    #A6824A 100%
+  );
+}
+
+/* Selective Editorial Gradient Typography */
+.gradient-text-lubb {
+  background-image: linear-gradient(
+    120deg,
+    #326044 0%,
+    #A6824A 48%,
+    #E6E2DA 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-signature {
+  background-image: linear-gradient(
+    120deg,
+    #154230 0%,
+    #326044 26%,
+    #A6824A 68%,
+    #E6E2DA 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-gold {
+  background-image: linear-gradient(
+    120deg,
+    #A6824A 0%,
+    #E6E2DA 48%,
+    #A6824A 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Very subtle architectural film-grain noise texture over charcoal surfaces */
+.lubb-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
 }
 
 @keyframes marquee-scroll {
@@ -74,20 +158,6 @@
 .animate-data-flow {
   stroke-dasharray: 8 16;
   animation: pulse-flow 5.5s linear infinite;
-}
-
-.gradient-text-lubb {
-  background-image: linear-gradient(115deg, #E6E2DA 0%, #E0CBA6 45%, #A6824A 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gradient-text-light-surface {
-  background-image: linear-gradient(115deg, #154230 0%, #5D1E21 55%, #8F6C36 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
